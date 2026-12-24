@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added `.claude-plugin/marketplace.json` so the plugin installs with `/plugin install ba-discovery --marketplace b9b4ymiN/ba-discovery`.
+
 ## 0.8.0-rc1 — Change Management + Current Truth Integrity
 
 - Added `/ba-change` as the eighth user-facing skill and single front door for evolving approved project truth.

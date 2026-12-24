@@ -23,6 +23,18 @@ assert data["name"] == "ba-discovery"
 version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 assert data["version"] == version, (data["version"], version)
 
+marketplace = ROOT / ".claude-plugin" / "marketplace.json"
+assert marketplace.is_file(), "missing .claude-plugin/marketplace.json"
+catalog = json.loads(marketplace.read_text(encoding="utf-8"))
+assert catalog.get("name") and catalog.get("owner", {}).get("name"), "marketplace.json needs name and owner.name"
+entries = [p for p in catalog["plugins"] if p["name"] == data["name"]]
+assert len(entries) == 1, "marketplace.json must list the plugin once, under its plugin.json name"
+assert (ROOT / entries[0]["source"]).resolve() == ROOT, "marketplace source must point at the plugin root"
+assert "version" not in entries[0], "keep the version in plugin.json only"
+install = f"/plugin install {data['name']} --marketplace b9b4ymiN/ba-discovery"
+for doc in ("README.md", "README.th.md"):
+    assert install in (ROOT / doc).read_text(encoding="utf-8"), f"missing install command in {doc}"
+
 
 readme_en = ROOT / "README.md"
 readme_th = ROOT / "README.th.md"

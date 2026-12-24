@@ -1,0 +1,14 @@
+{
+  "name": "ba-discovery",
+  "description": "BA Discovery: a composable Business Analysis skill suite for Claude Code.",
+  "owner": {
+    "name": "b9b4ymiN"
+  },
+  "plugins": [
+    {
+      "name": "ba-discovery",
+      "source": "./",
+      "description": "From fuzzy idea to an approved, traceable Final FRD: understand, requirements, design, spec, change management, and reporting."
+    }
+  ]
+}

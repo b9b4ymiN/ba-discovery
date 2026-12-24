@@ -103,7 +103,29 @@ This keeps BA Discovery focused on its real job instead of owning the entire sof
 
 ## Quick Start
 
-Clone or download this repository, then load it as a Claude Code plugin:
+Install from a Claude Code session (one step, Claude Code 2.1.275 or later):
+
+```text
+/plugin install ba-discovery --marketplace b9b4ymiN/ba-discovery
+```
+
+On an older version, use two steps:
+
+```text
+/plugin marketplace add b9b4ymiN/ba-discovery
+/plugin install ba-discovery@ba-discovery
+```
+
+From a shell, the same commands start with `claude plugin` instead of `/plugin` (the one-step form needs 2.1.292 or later there). If the skills do not appear right away, run `/reload-plugins`.
+
+To update later:
+
+```bash
+claude plugin marketplace update ba-discovery
+claude plugin update ba-discovery@ba-discovery
+```
+
+To try a local clone without installing it:
 
 ```bash
 claude --plugin-dir /path/to/ba-discovery
@@ -393,7 +415,8 @@ That is the intended relationship: **BA first, engineering second, durable artif
 ```text
 ba-discovery/
 ├── .claude-plugin/
-│   └── plugin.json               # plugin manifest
+│   ├── plugin.json               # plugin manifest
+│   └── marketplace.json          # marketplace catalog for /plugin install
 ├── skills/                       # 8 skills (ask-ba → ba-change)
 │   ├── ask-ba/
 │   ├── ba-discovery/
@@ -440,7 +463,7 @@ The `.ba/` Project Brain belongs to the project you are analysing — never to t
 
 ## Development & Validation
 
-BA Discovery is clone-and-use. All deterministic tooling uses only the Python standard library — no `pip install` required.
+BA Discovery has no build step. All deterministic tooling uses only the Python standard library — no `pip install` required.
 
 ```bash
 # Structural repo check (manifest, skills, contracts, examples)

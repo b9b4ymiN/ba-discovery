@@ -200,7 +200,29 @@ State แบ่งหน้าที่ชัดเจน:
 
 ## Quick Start
 
-Clone หรือ download repository นี้ แล้วโหลดเป็น Claude Code plugin:
+ติดตั้งจากใน Claude Code session (ขั้นเดียว, Claude Code 2.1.275 ขึ้นไป):
+
+```text
+/plugin install ba-discovery --marketplace b9b4ymiN/ba-discovery
+```
+
+ถ้าใช้ version เก่ากว่า ให้ทำสองขั้น:
+
+```text
+/plugin marketplace add b9b4ymiN/ba-discovery
+/plugin install ba-discovery@ba-discovery
+```
+
+ถ้าสั่งจาก shell ใช้คำสั่งเดียวกันแต่ขึ้นต้นด้วย `claude plugin` แทน `/plugin` (แบบขั้นเดียวจาก shell ต้องใช้ 2.1.292 ขึ้นไป) ถ้า skill ยังไม่ขึ้นทันที ให้รัน `/reload-plugins`
+
+อัปเดตภายหลัง:
+
+```bash
+claude plugin marketplace update ba-discovery
+claude plugin update ba-discovery@ba-discovery
+```
+
+ลองจาก clone ในเครื่องโดยไม่ติดตั้ง:
 
 ```bash
 claude --plugin-dir /path/to/ba-discovery
@@ -570,7 +592,8 @@ BA Discovery ใช้หลักต่อไปนี้ตลอด Skill Sui
 ```text
 ba-discovery/
 ├── .claude-plugin/
-│   └── plugin.json
+│   ├── plugin.json
+│   └── marketplace.json
 ├── shared/
 │   ├── contract-core.md
 │   ├── contract-records.md
