@@ -8,6 +8,12 @@ Coding Agent ทุกวันนี้เก่งขึ้นมากใน�
 
 BA Discovery คือชุด Business Analysis skills แบบ modular สำหรับ Claude Code ช่วยพา Project จาก **Background → Goal → Scope → Requirements → System Design → FRD** และเก็บเหตุผล/ข้อตกลงที่สำคัญไว้เป็น durable project state ใน repo เพื่อให้ session หรือ agent ถัดไปรับช่วงต่อได้โดยไม่ต้องเริ่มเล่าใหม่ตั้งแต่ต้น
 
+ติดตั้งใน Claude Code ด้วยคำสั่งเดียว ([วิธีอื่น](#ติดตั้ง)):
+
+```text
+/plugin install ba-discovery --marketplace b9b4ymiN/ba-discovery
+```
+
 มันตั้งใจ **ไม่เป็น Coding Workflow**
 
 เมื่อ Business Problem และสิ่งที่ควรสร้างชัดพอแล้ว งานควรถูกส่งต่อเข้าสู่ Engineering Workflow ต่อไป README นี้แนะนำการต่อยอดด้วย [mattpocock/skills](https://github.com/mattpocock/skills)
@@ -198,9 +204,11 @@ State แบ่งหน้าที่ชัดเจน:
 
 แบบนี้ BA Discovery จะยังโฟกัสหน้าที่จริงของ BA และไม่พยายามครอบ software lifecycle ทั้งหมด
 
-## Quick Start
+## ติดตั้ง
 
-ติดตั้งจากใน Claude Code session (ขั้นเดียว, Claude Code 2.1.275 ขึ้นไป):
+**ต้องมี:** Claude Code ส่วน Python 3 เป็นทางเลือก ใช้แค่ตรวจโครงสร้าง และไม่ต้อง `pip install` อะไรเพิ่ม
+
+รันใน Claude Code session (ขั้นเดียว, Claude Code 2.1.275 ขึ้นไป):
 
 ```text
 /plugin install ba-discovery --marketplace b9b4ymiN/ba-discovery
@@ -215,6 +223,15 @@ State แบ่งหน้าที่ชัดเจน:
 
 ถ้าสั่งจาก shell ใช้คำสั่งเดียวกันแต่ขึ้นต้นด้วย `claude plugin` แทน `/plugin` (แบบขั้นเดียวจาก shell ต้องใช้ 2.1.292 ขึ้นไป) ถ้า skill ยังไม่ขึ้นทันที ให้รัน `/reload-plugins`
 
+ตรวจว่าติดตั้งแล้ว: พิมพ์ `/ba-discovery:` แล้วต้องเห็นสกิล 8 ตัว หรือรัน `claude plugin details ba-discovery` ใน shell
+
+ถ้าอยากเปิดให้ทุกคนที่ทำงานใน repo เดียวกัน ให้รันใน repo นั้น แล้ว commit ไฟล์ `.claude/settings.json` ที่ได้:
+
+```bash
+claude plugin marketplace add b9b4ymiN/ba-discovery --scope project
+claude plugin install ba-discovery@ba-discovery --scope project
+```
+
 อัปเดตภายหลัง:
 
 ```bash
@@ -222,11 +239,17 @@ claude plugin marketplace update ba-discovery
 claude plugin update ba-discovery@ba-discovery
 ```
 
+ถอนการติดตั้ง: `claude plugin uninstall ba-discovery@ba-discovery`
+
 ลองจาก clone ในเครื่องโดยไม่ติดตั้ง:
 
 ```bash
 claude --plugin-dir /path/to/ba-discovery
 ```
+
+---
+
+## Quick Start
 
 Canonical plugin commands จะมี namespace:
 
@@ -658,6 +681,6 @@ Skill เหล่านี้ดูแลอยู่ใน repository ขอ�
 
 ## ตรวจความสมบูรณ์เชิงโครงสร้าง (`ba-lint`)
 
-BA Discovery ยังเป็นแบบ clone แล้วใช้ได้เลย หากเครื่องมี Python 3 จะสามารถใช้ `scripts/ba_lint.py` ที่พึ่งพาเฉพาะ standard library เพื่อตรวจโครงสร้าง `.ba/` แบบ deterministic เช่น ID ซ้ำ, reference ที่ชี้ไปหา record ที่ไม่มีอยู่, phase/lifecycle ที่ไม่ถูกต้อง, baseline ที่หาย, ชื่อ snapshot, approval block และ provenance ของการข้าม phase โดยไม่ต้อง `pip install` เพิ่ม
+BA Discovery ไม่มีขั้นตอน build หากเครื่องมี Python 3 จะสามารถใช้ `scripts/ba_lint.py` ที่พึ่งพาเฉพาะ standard library เพื่อตรวจโครงสร้าง `.ba/` แบบ deterministic เช่น ID ซ้ำ, reference ที่ชี้ไปหา record ที่ไม่มีอยู่, phase/lifecycle ที่ไม่ถูกต้อง, baseline ที่หาย, ชื่อ snapshot, approval block และ provenance ของการข้าม phase โดยไม่ต้อง `pip install` เพิ่ม
 
 ถ้าไม่มี Python 3 งานสนทนาแบบ BA ยังทำต่อได้ แต่ต้องบอกตรง ๆ ว่า **deterministic lint was not run** และห้ามอ้างว่าได้ตรวจโครงสร้างแล้ว `ba-lint` ตรวจความสอดคล้องของโครงสร้าง ไม่ได้ให้คะแนนเชิงความหมายว่า requirement “ดี” หรือไม่

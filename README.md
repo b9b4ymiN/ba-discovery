@@ -7,7 +7,7 @@
 A composable Business Analysis skill suite for Claude Code — from fuzzy idea to an approved, traceable Final FRD.
 
 [![Version](https://img.shields.io/badge/version-0.8.0--rc1-blue)](CHANGELOG.md)
-[![Platform](https://img.shields.io/badge/platform-Claude%20Code%20plugin-8A2BE2)](#quick-start)
+[![Platform](https://img.shields.io/badge/platform-Claude%20Code%20plugin-8A2BE2)](#install)
 [![Skills](https://img.shields.io/badge/skills-8-2EA043)](#the-skills)
 [![Dependencies](https://img.shields.io/badge/dependencies-none%20%C2%B7%20stdlib%20only-brightgreen)](#development--validation)
 
@@ -21,6 +21,12 @@ Coding agents are very good at turning a clear plan into working code. The harde
 
 BA Discovery helps you move from **background → goal → scope → requirements → system design → FRD**, keeping the reasoning durable in the repo (a **Project Brain**) so another session, agent, or teammate can pick it up without starting over.
 
+Install it in Claude Code with one command ([other ways](#install)):
+
+```text
+/plugin install ba-discovery --marketplace b9b4ymiN/ba-discovery
+```
+
 It is intentionally **not** a coding workflow. Once the business problem and buildable intent are clear, hand the work to an engineering workflow — this README shows a recommended continuation using [mattpocock/skills](https://github.com/mattpocock/skills).
 
 ## Contents
@@ -28,6 +34,7 @@ It is intentionally **not** a coding workflow. Once the business problem and bui
 - [Why Start Here?](#why-start-here)
 - [How It Works](#how-it-works)
 - [The Skills](#the-skills)
+- [Install](#install)
 - [Quick Start](#quick-start)
 - [The Project Brain](#the-project-brain)
 - [Change Management](#change-management)
@@ -101,9 +108,11 @@ This keeps BA Discovery focused on its real job instead of owning the entire sof
 
 ---
 
-## Quick Start
+## Install
 
-Install from a Claude Code session (one step, Claude Code 2.1.275 or later):
+**Needs:** Claude Code. Python 3 is optional and only runs the structural checks; there is nothing to `pip install`.
+
+Run this in a Claude Code session (one step, Claude Code 2.1.275 or later):
 
 ```text
 /plugin install ba-discovery --marketplace b9b4ymiN/ba-discovery
@@ -118,6 +127,15 @@ On an older version, use two steps:
 
 From a shell, the same commands start with `claude plugin` instead of `/plugin` (the one-step form needs 2.1.292 or later there). If the skills do not appear right away, run `/reload-plugins`.
 
+To check it, type `/ba-discovery:` and look for the 8 skills, or run `claude plugin details ba-discovery` in a shell.
+
+To turn it on for everyone working in one repository, run this in that repository, then commit the `.claude/settings.json` it writes:
+
+```bash
+claude plugin marketplace add b9b4ymiN/ba-discovery --scope project
+claude plugin install ba-discovery@ba-discovery --scope project
+```
+
 To update later:
 
 ```bash
@@ -125,11 +143,17 @@ claude plugin marketplace update ba-discovery
 claude plugin update ba-discovery@ba-discovery
 ```
 
+To remove it, run `claude plugin uninstall ba-discovery@ba-discovery`.
+
 To try a local clone without installing it:
 
 ```bash
 claude --plugin-dir /path/to/ba-discovery
 ```
+
+---
+
+## Quick Start
 
 The canonical plugin commands are namespaced:
 
